@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea for the station, the panel or the settings.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: What you are trying to do in the game, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: Keys, settings, what you would see on screen.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, other mods or games that do it well.

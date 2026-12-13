@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The ScriptHook VI SDK, pinned by version and hash (the same zip shadcn-vi's CI uses).
+  SHVI_SDK_VERSION: 0.4.0
+  SHVI_SDK_SHA256: dcac21d8764e034348f40a1560c0929c0685cb3c54ab523ecc094808aa6bea0f
+
+jobs:
+  build:
+    name: MSVC Release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache the ScriptHook VI SDK
+        id: sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/shvi-sdk-${{ env.SHVI_SDK_VERSION }}
+          key: shvi-sdk-${{ env.SHVI_SDK_VERSION }}-${{ env.SHVI_SDK_SHA256 }}
+
+      - name: Download the ScriptHook VI SDK
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "shvi-sdk.zip"
+          $url = "https://github.com/modpapi/scripthook-vi/releases/download/v$env:SHVI_SDK_VERSION/shvi-sdk-$env:SHVI_SDK_VERSION.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $env:SHVI_SDK_SHA256) { throw "SDK hash mismatch: $hash" }
+          Expand-Archive $zip -DestinationPath $env:RUNNER_TEMP -Force
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      # No ../shadcn-vi checkout on the runner: CMake downloads shadcn-vi v1.0.0 (FetchContent).
+      - name: Configure
+        shell: pwsh
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          "-DSHVI_SDK=$env:RUNNER_TEMP/shvi-sdk-$env:SHVI_SDK_VERSION"
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Upload the plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: spotify_radio
+          path: build/shvi/plugins/spotify_radio.asi
+          if-no-files-found: error
+          retention-days: 14

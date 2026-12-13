@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Spotify Radio for GTA 6 (Keystone and ScriptHook VI)</title>
+<meta name="description" content="How to install the GTA 6 Spotify radio mod: requirements, Keystone install, manual ScriptHook VI install, keys, settings and uninstall.">
+<meta name="author" content="dazacode">
+<link rel="author" href="https://github.com/dazacode">
+<link rel="canonical" href="https://dazacode.github.io/gta6-spotify-radio/install.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spotify Radio for GTA 6">
+<meta property="og:title" content="Install Spotify Radio for GTA 6 (Keystone and ScriptHook VI)">
+<meta property="og:description" content="How to install the GTA 6 Spotify radio mod: requirements, Keystone install, manual ScriptHook VI install, keys, settings and uninstall.">
+<meta property="og:url" content="https://dazacode.github.io/gta6-spotify-radio/install.html">
+<meta property="og:image" content="https://dazacode.github.io/gta6-spotify-radio/images/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Spotify Radio for GTA 6: the Spotify station on the radio wheel and the Now Playing panel">
+<meta property="article:author" content="https://github.com/dazacode">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Spotify Radio for GTA 6 (Keystone and ScriptHook VI)">
+<meta name="twitter:description" content="How to install the GTA 6 Spotify radio mod: requirements, Keystone install, manual ScriptHook VI install, keys, settings and uninstall.">
+<meta name="twitter:image" content="https://dazacode.github.io/gta6-spotify-radio/images/social.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img src="favicon.svg" alt="" width="24" height="24"><span>Spotify Radio for GTA 6</span></a>
+<nav aria-label="Main"><ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html" aria-current="page">Install</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="https://github.com/dazacode/gta6-spotify-radio">GitHub</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+<h1>Install</h1>
+<p class="lede">Spotify Radio is a ScriptHook VI plugin. The easy way to install it is as a Keystone mod.</p>
+</div>
+
+<h2>Requirements</h2>
+<ul>
+<li>Windows 10 version 1903 or newer, or Windows 11.</li>
+<li>The Spotify desktop app on the same PC, playing on this computer (not on another device through Spotify Connect).</li>
+<li>GTA VI Xbox build 1.0.2.1 under VODKA, started through <a href="https://github.com/dazacode/keystone">Keystone</a>.
+Other builds get the fallback mode (the radio's Off slot plays Spotify).</li>
+<li><a href="https://github.com/modpapi/scripthook-vi">ScriptHook VI</a> 0.4 or newer, installed as the Keystone mod
+<code>modpapi.scripthook-vi</code>.</li>
+</ul>
+
+<h2>With Keystone</h2>
+<ol>
+<li>Download <code>spotify-radio-v1.0.0.zip</code> from the <a href="https://github.com/dazacode/gta6-spotify-radio/releases/latest">latest release</a>.</li>
+<li>Unzip it into your game's <code>mods</code> folder, so you have:
+<pre><code>&lt;game&gt;\mods\dazacode.spotify-radio\mod.json
+&lt;game&gt;\mods\dazacode.spotify-radio\spotify_radio.asi</code></pre></li>
+<li>Open Spotify and start playing something.</li>
+<li>Run <code>keystone play</code>. <code>keystone list</code> should show <code>dazacode.spotify-radio</code> as <code>ok</code>.</li>
+</ol>
+<p>Keystone hands the plugin to ScriptHook VI, so the settings and the log are in ScriptHook VI's folder:</p>
+<pre><code>&lt;game&gt;\mods\modpapi.scripthook-vi\shvi\spotify-radio\spotify_radio.ini
+&lt;game&gt;\mods\modpapi.scripthook-vi\shvi\shvi.log</code></pre>
+
+<h2>Without Keystone</h2>
+<p>Copy <code>spotify_radio.asi</code> into ScriptHook VI's <code>shvi\plugins\</code> folder (for a game-folder install:
+<code>&lt;game&gt;\shvi\plugins\</code>) and start the game. Settings and the log are then in that <code>shvi</code>
+folder: <code>shvi\spotify-radio\spotify_radio.ini</code> and <code>shvi\shvi.log</code>.</p>
+
+<h2>First run</h2>
+<ol>
+<li>Play something in Spotify.</li>
+<li>Get in a car with a radio and open the radio wheel.</li>
+<li>Pick the station called <strong>Spotify</strong>.</li>
+</ol>
+<p>Picking another station fades Spotify out and pauses it a few seconds later; coming back resumes it.</p>
+
+<h2>Settings</h2>
+<p><code>spotify_radio.ini</code> is written with the defaults on the first start. Changes apply the next time the game
+starts. The ones you are most likely to change:</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>[station] name</code></td><td><em>empty</em></td><td>Station name. Empty: "Spotify".</td></tr>
+<tr><td><code>[station] game_station</code></td><td><code>1</code></td><td><code>0</code> always uses the Off-slot fallback.</td></tr>
+<tr><td><code>[station] album_art</code></td><td><code>1</code></td><td>The tile shows the song's cover; <code>0</code>: the Spotify icon.</td></tr>
+<tr><td><code>[station] pause_when_off</code></td><td><code>1</code></td><td>Pause Spotify when you switch away.</td></tr>
+<tr><td><code>[station] show_card</code></td><td><code>1</code></td><td>Song toasts.</td></tr>
+<tr><td><code>[keys] ...</code></td><td></td><td>Windows virtual-key codes, for example <code>next = 0xDD</code>.</td></tr>
+<tr><td><code>[audio] volume</code></td><td><code>0.85</code></td><td>The station's level, 0 to 1.</td></tr>
+</tbody></table></div>
+<p>The full list, with the fallback mode's audio settings, is in the
+<a href="https://github.com/dazacode/gta6-spotify-radio#settings">README</a>.</p>
+
+<h2>Uninstall</h2>
+<p>Delete the <code>dazacode.spotify-radio</code> folder (or <code>spotify_radio.asi</code>), and
+<code>shvi\spotify-radio\</code> for the settings. The mod gives Spotify its own volume back when it stops, and on the
+next start if the game crashed.</p>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Spotify Radio for GTA 6 by <a href="https://github.com/dazacode">dazacode</a>. GPL-3.0-or-later. The station engine is a port of
+<a href="https://github.com/c4k3ss/GTA-VI-Spotify-Radio">c4k3ss/GTA-VI-Spotify-Radio</a> (MIT); the panel is drawn with
+<a href="https://github.com/dazacode/shadcn-vi">shadcn-vi</a> (MIT); kanji readings from Unicode's Unihan database.</p>
+<p>Unofficial fan project. Not affiliated with, endorsed by or sponsored by Spotify, Rockstar Games or Take-Two
+Interactive. Story mode only. No game files included.</p>
+<p><a href="https://github.com/dazacode/gta6-spotify-radio">Source on GitHub</a> &middot; <a href="https://github.com/dazacode/gta6-spotify-radio/releases/latest">Download</a> &middot;
+<a href="https://github.com/dazacode/gta6-spotify-radio/issues">Issues</a> &middot; <a href="https://github.com/dazacode">dazacode on GitHub</a></p>
+</div>
+</footer>
+</body>
+</html>

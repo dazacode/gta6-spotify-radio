@@ -1,0 +1,72 @@
+name: Bug report
+description: Something does not work in the game, or the build fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The log excerpt is the most useful part: it says which mode runs and what failed.
+        Remove anything personal (user names, folder paths) before you paste it.
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+      description: From mod.json, or the release you downloaded.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: game-build
+    attributes:
+      label: Game build and port
+      description: The game version and the PC runtime you use. The station engine needs Xbox 1.0.2.1.
+      placeholder: GTA VI Xbox 1.0.2.1 under VODKA
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: How you load mods
+      options:
+        - Keystone
+        - ScriptHook VI without Keystone
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Run `winver` to see it.
+      placeholder: Windows 11 24H2 (26100)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which mode
+      description: Do you see a station called Spotify on the radio wheel?
+      options:
+        - Yes, the Spotify station is on the wheel
+        - No, only the Off-slot fallback
+        - Not sure
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw or heard instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt
+      description: The lines starting with `spotify-radio:` from `shvi\shvi.log` (in ScriptHook VI's folder).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Other mods you run, your spotify_radio.ini if you changed it, screenshots.

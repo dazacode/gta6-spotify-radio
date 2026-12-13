@@ -1,0 +1,109 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  SHVI_SDK_VERSION: 0.4.0
+  SHVI_SDK_SHA256: dcac21d8764e034348f40a1560c0929c0685cb3c54ab523ecc094808aa6bea0f
+  MOD_ID: dazacode.spotify-radio
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches mod.json
+        shell: pwsh
+        run: |
+          $version = (Get-Content mod.json -Raw | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "tag $env:GITHUB_REF_NAME does not match mod.json version $version" }
+
+      - name: Download the ScriptHook VI SDK
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "shvi-sdk.zip"
+          $url = "https://github.com/modpapi/scripthook-vi/releases/download/v$env:SHVI_SDK_VERSION/shvi-sdk-$env:SHVI_SDK_VERSION.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $env:SHVI_SDK_SHA256) { throw "SDK hash mismatch: $hash" }
+          Expand-Archive $zip -DestinationPath $env:RUNNER_TEMP -Force
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build and test
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DSHVI_SDK=$env:RUNNER_TEMP/shvi-sdk-$env:SHVI_SDK_VERSION"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ctest --test-dir build --output-on-failure
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      # Keystone layout: the zip holds one folder named after the mod id, ready to drop into <game>\mods\.
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = "spotify-radio-$env:GITHUB_REF_NAME"
+          $stage = Join-Path "dist" $env:MOD_ID
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item mod.json, build/shvi/plugins/spotify_radio.asi, LICENSE, THIRD_PARTY.md $stage
+          @"
+          Spotify Radio $env:GITHUB_REF_NAME for GTA VI (ScriptHook VI plugin)
+          https://github.com/$env:GITHUB_REPOSITORY
+
+          Needs: GTA VI Xbox build 1.0.2.1 on a PC runtime (VODKA), Keystone, ScriptHook VI 0.4 or newer
+          installed as the Keystone mod modpapi.scripthook-vi, and the Spotify desktop app on this PC.
+
+          Install with Keystone
+            1. Copy the folder $env:MOD_ID into <game>\mods\ so you have
+               <game>\mods\$env:MOD_ID\mod.json and spotify_radio.asi.
+            2. Start Spotify and play something.
+            3. Run: keystone play
+
+          Install without Keystone
+            Copy spotify_radio.asi into ScriptHook VI's shvi\plugins\ folder and start the game.
+
+          In a car, open the radio wheel and pick the station called Spotify.
+          Keys: ] next, [ previous, ' play/pause, ; shuffle, / repeat, - and = volume, \ shows the song again.
+          Settings: shvi\spotify-radio\spotify_radio.ini (written on first start).
+          Log: shvi\shvi.log, lines starting with "spotify-radio:".
+
+          Story mode only. Not affiliated with Spotify, Rockstar Games or Take-Two Interactive.
+          Licence: GPL-3.0-or-later (LICENSE). Third-party credits: THIRD_PARTY.md.
+          "@ -replace "\r?\n", "`r`n" | Set-Content -Encoding utf8 (Join-Path $stage "README.txt")
+          Compress-Archive -Path $stage -DestinationPath "dist/$name.zip"
+          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name.zip" | Set-Content -Encoding ascii "dist/$name.zip.sha256"
+          "ZIP=dist/$name.zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      # Notes: this version's section of CHANGELOG.md.
+      - name: Release notes
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $lines = Get-Content CHANGELOG.md
+          $start = ($lines | Select-String -Pattern "^## \[$([regex]::Escape($version))\]").LineNumber
+          if (-not $start) { throw "CHANGELOG.md has no section for $version" }
+          $notes = @()
+          foreach ($line in $lines[$start..($lines.Count - 1)]) {
+            if ($line -match '^## \[' -or $line -match '^\[[^\]]+\]:') { break }
+            $notes += $line
+          }
+          ($notes -join "`n").Trim() | Set-Content -Encoding utf8 dist/notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create $env:GITHUB_REF_NAME $env:ZIP "$env:ZIP.sha256" --title "Spotify Radio $env:GITHUB_REF_NAME" --notes-file dist/notes.md --verify-tag

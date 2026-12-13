@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: Spotify Radio for GTA 6</title>
+<meta name="description" content="Answers about the GTA VI Spotify radio mod: compatibility, silent station, Spotify account, online play, keys and how it works.">
+<meta name="author" content="dazacode">
+<link rel="author" href="https://github.com/dazacode">
+<link rel="canonical" href="https://dazacode.github.io/gta6-spotify-radio/faq.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spotify Radio for GTA 6">
+<meta property="og:title" content="FAQ: Spotify Radio for GTA 6">
+<meta property="og:description" content="Answers about the GTA VI Spotify radio mod: compatibility, silent station, Spotify account, online play, keys and how it works.">
+<meta property="og:url" content="https://dazacode.github.io/gta6-spotify-radio/faq.html">
+<meta property="og:image" content="https://dazacode.github.io/gta6-spotify-radio/images/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Spotify Radio for GTA 6: the Spotify station on the radio wheel and the Now Playing panel">
+<meta property="article:author" content="https://github.com/dazacode">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ: Spotify Radio for GTA 6">
+<meta name="twitter:description" content="Answers about the GTA VI Spotify radio mod: compatibility, silent station, Spotify account, online play, keys and how it works.">
+<meta name="twitter:image" content="https://dazacode.github.io/gta6-spotify-radio/images/social.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "There is no Spotify station on the wheel.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for unsupported game build in shvi\\shvi.log (the mod's lines start with spotify-radio:). The station engine only runs on GTA VI Xbox 1.0.2.1 under VODKA (b99f876b74d4a77f); elsewhere the fallback runs: tune the radio to Off. Also check game_station = 1 and that keystone list shows the mod as ok."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The station is there but silent.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Make sure Spotify plays on this PC, not on a phone or speaker through Spotify Connect. The log's audio: lines say whether the capture started. The game's radio volume applies to the station too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need my Spotify account or an API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It uses the Spotify app you are already signed in to, through Windows' media controls (SMTC). The mod makes no network connections."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with Spotify Free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It does what the Spotify app does: the mod only presses its buttons. Skips and shuffle follow your plan's limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. ScriptHook VI runs plugins in story mode only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it play Apple Music, YouTube Music or a browser tab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set app = * to follow whatever Windows reports as playing, and name to rename the station. Only Spotify is tested."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Spotify stays quiet after I quit the game.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The mod lowers Spotify's own output to -80 dB while it plays it, and restores it when it stops, or on the next start after a crash. To fix it at once, raise Spotify in Windows' volume mixer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the wheel show a Japanese title in Latin letters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The game's wheel font only has Latin letters, so the wheel gets a romanized title (Japanese and Chinese from a Unihan kanji reading table, other scripts through Windows' ICU). The panel shows the original text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A key does nothing or clashes with another mod.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most keys only act while the Spotify station plays. Rebind them in the [keys] section of spotify_radio.ini with virtual-key codes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the music get into the game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A small helper program embedded in the plugin captures the Spotify app's sound with Windows' process loopback, while Spotify itself plays at -80 dB. The mod feeds that sound into the game's audio mixer for the station, so the game applies the car and distance effects."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe? Does it include game files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The source is public on GitHub and the release is built by GitHub Actions from it. It contains no game files. It is not affiliated with Spotify, Rockstar Games or Take-Two Interactive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I report a bug?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open a bug report with your game build, Windows version and the spotify-radio: lines from shvi.log."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img src="favicon.svg" alt="" width="24" height="24"><span>Spotify Radio for GTA 6</span></a>
+<nav aria-label="Main"><ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="faq.html" aria-current="page">FAQ</a></li>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="https://github.com/dazacode/gta6-spotify-radio">GitHub</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+<h1>FAQ</h1>
+<p class="lede">Common questions about the GTA 6 Spotify radio mod.</p>
+</div>
+<details>
+<summary>There is no Spotify station on the wheel.</summary>
+<p>Look for <code>unsupported game build</code> in <code>shvi\shvi.log</code> (the mod's lines start with <code>spotify-radio:</code>). The station engine only runs on GTA VI Xbox 1.0.2.1 under VODKA (<code>b99f876b74d4a77f</code>); elsewhere the fallback runs: tune the radio to Off. Also check <code>game_station = 1</code> and that <code>keystone list</code> shows the mod as <code>ok</code>.</p>
+</details>
+<details>
+<summary>The station is there but silent.</summary>
+<p>Make sure Spotify plays on this PC, not on a phone or speaker through Spotify Connect. The log's <code>audio:</code> lines say whether the capture started. The game's radio volume applies to the station too.</p>
+</details>
+<details>
+<summary>Does it need my Spotify account or an API key?</summary>
+<p>No. It uses the Spotify app you are already signed in to, through Windows' media controls (SMTC). The mod makes no network connections.</p>
+</details>
+<details>
+<summary>Does it work with Spotify Free?</summary>
+<p>It does what the Spotify app does: the mod only presses its buttons. Skips and shuffle follow your plan's limits.</p>
+</details>
+<details>
+<summary>Does it work online?</summary>
+<p>No. ScriptHook VI runs plugins in story mode only.</p>
+</details>
+<details>
+<summary>Can it play Apple Music, YouTube Music or a browser tab?</summary>
+<p>Set <code>app = *</code> to follow whatever Windows reports as playing, and <code>name</code> to rename the station. Only Spotify is tested.</p>
+</details>
+<details>
+<summary>Spotify stays quiet after I quit the game.</summary>
+<p>The mod lowers Spotify's own output to -80 dB while it plays it, and restores it when it stops, or on the next start after a crash. To fix it at once, raise Spotify in Windows' volume mixer.</p>
+</details>
+<details>
+<summary>Why does the wheel show a Japanese title in Latin letters?</summary>
+<p>The game's wheel font only has Latin letters, so the wheel gets a romanized title (Japanese and Chinese from a Unihan kanji reading table, other scripts through Windows' ICU). The panel shows the original text.</p>
+</details>
+<details>
+<summary>A key does nothing or clashes with another mod.</summary>
+<p>Most keys only act while the Spotify station plays. Rebind them in the <code>[keys]</code> section of <code>spotify_radio.ini</code> with <a href="https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes">virtual-key codes</a>.</p>
+</details>
+<details>
+<summary>How does the music get into the game?</summary>
+<p>A small helper program embedded in the plugin captures the Spotify app's sound with Windows' process loopback, while Spotify itself plays at -80 dB. The mod feeds that sound into the game's audio mixer for the station, so the game applies the car and distance effects.</p>
+</details>
+<details>
+<summary>Is it safe? Does it include game files?</summary>
+<p>The source is public on <a href="https://github.com/dazacode/gta6-spotify-radio">GitHub</a> and the release is built by GitHub Actions from it. It contains no game files. It is not affiliated with Spotify, Rockstar Games or Take-Two Interactive.</p>
+</details>
+<details>
+<summary>How do I report a bug?</summary>
+<p>Open a <a href="https://github.com/dazacode/gta6-spotify-radio/issues/new/choose">bug report</a> with your game build, Windows version and the <code>spotify-radio:</code> lines from <code>shvi.log</code>.</p>
+</details>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Spotify Radio for GTA 6 by <a href="https://github.com/dazacode">dazacode</a>. GPL-3.0-or-later. The station engine is a port of
+<a href="https://github.com/c4k3ss/GTA-VI-Spotify-Radio">c4k3ss/GTA-VI-Spotify-Radio</a> (MIT); the panel is drawn with
+<a href="https://github.com/dazacode/shadcn-vi">shadcn-vi</a> (MIT); kanji readings from Unicode's Unihan database.</p>
+<p>Unofficial fan project. Not affiliated with, endorsed by or sponsored by Spotify, Rockstar Games or Take-Two
+Interactive. Story mode only. No game files included.</p>
+<p><a href="https://github.com/dazacode/gta6-spotify-radio">Source on GitHub</a> &middot; <a href="https://github.com/dazacode/gta6-spotify-radio/releases/latest">Download</a> &middot;
+<a href="https://github.com/dazacode/gta6-spotify-radio/issues">Issues</a> &middot; <a href="https://github.com/dazacode">dazacode on GitHub</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# CMake build folders (build.cmd uses build/, BUILD_DIR picks another)
+build*/
+out/
+CMakeUserPresets.json
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors and IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Release staging (the release workflow builds these)
+dist/
+*.zip
+
+# Unihan.zip and its extracted files (tools/make_kanji.py input)
+Unihan*.txt

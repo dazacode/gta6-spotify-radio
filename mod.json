@@ -1,0 +1,14 @@
+{
+  "spec": 1,
+  "id": "dazacode.spotify-radio",
+  "name": "Spotify Radio",
+  "version": "1.0.0",
+  "description": "Adds Spotify as a real station on the radio wheel, with the album cover as its tile and the song in the wheel text. Plays through the game's audio (car speakers, distance, radio volume) and shows a Now Playing panel with playback keys. Controls the Spotify app on this PC through Windows' media controls: no login or API key.",
+  "authors": ["dazacode"],
+  "license": "GPL-3.0-or-later",
+  "kind": "plugin",
+  "framework": { "id": "scripthook-vi", "version": ">=0.4" },
+  "entry": "spotify_radio.asi",
+  "builds": ["xbox-1.0.2.1"],
+  "source": "https://github.com/dazacode/gta6-spotify-radio"
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog: Spotify Radio for GTA 6</title>
+<meta name="description" content="Release history of the Spotify Radio mod for GTA VI.">
+<meta name="author" content="dazacode">
+<link rel="author" href="https://github.com/dazacode">
+<link rel="canonical" href="https://dazacode.github.io/gta6-spotify-radio/changelog.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spotify Radio for GTA 6">
+<meta property="og:title" content="Changelog: Spotify Radio for GTA 6">
+<meta property="og:description" content="Release history of the Spotify Radio mod for GTA VI.">
+<meta property="og:url" content="https://dazacode.github.io/gta6-spotify-radio/changelog.html">
+<meta property="og:image" content="https://dazacode.github.io/gta6-spotify-radio/images/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Spotify Radio for GTA 6: the Spotify station on the radio wheel and the Now Playing panel">
+<meta property="article:author" content="https://github.com/dazacode">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Changelog: Spotify Radio for GTA 6">
+<meta name="twitter:description" content="Release history of the Spotify Radio mod for GTA VI.">
+<meta name="twitter:image" content="https://dazacode.github.io/gta6-spotify-radio/images/social.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img src="favicon.svg" alt="" width="24" height="24"><span>Spotify Radio for GTA 6</span></a>
+<nav aria-label="Main"><ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="changelog.html" aria-current="page">Changelog</a></li>
+<li><a href="https://github.com/dazacode/gta6-spotify-radio">GitHub</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+<h1>Changelog</h1>
+</div>
+<p>All notable changes to this project are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and the project uses <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h2>1.0.0 - 2026-12-12</h2>
+<p>First public release.</p>
+<h3>Added</h3>
+<ul>
+<li>Spotify as a real station on the radio wheel, named "Spotify", with the song's album cover as its tile and the title and artist in the wheel's own text (GTA VI Xbox build 1.0.2.1, VODKA image <code>b99f876b74d4a77f</code>).</li>
+<li>Audio through the game's own mixer: car speakers, distance and the game's radio volume apply. A helper process, embedded in the plugin, captures the Spotify app while Windows plays it at -80 dB.</li>
+<li>Seamless playback in the pause menu, the map and during hitches: the mod crossfades to its own output and back.</li>
+<li>Now Playing panel under the radio wheel: cover, title, artist, album, a scrubber with the time left, shuffle / previous / play-pause / next / repeat, volume, and key hints that fade out.</li>
+<li>Song toasts in the top right corner.</li>
+<li>Titles in any script: the panel draws Japanese, Korean, Chinese, Cyrillic, Arabic and others with DirectWrite. The wheel gets a romanized title: Japanese and Chinese through a kanji reading table built from Unihan, other scripts through Windows' ICU.</li>
+<li>Keys for next, previous, play/pause, shuffle, repeat and volume, rebindable in <code>spotify_radio.ini</code>.</li>
+<li>Fallback for other game builds: the radio's Off slot plays Spotify, with a car-speaker effect that fades with distance from the car.</li>
+<li>Spotify is controlled through Windows' media controls (SMTC): no Spotify login or API key, nothing leaves the PC.</li>
+</ul>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Spotify Radio for GTA 6 by <a href="https://github.com/dazacode">dazacode</a>. GPL-3.0-or-later. The station engine is a port of
+<a href="https://github.com/c4k3ss/GTA-VI-Spotify-Radio">c4k3ss/GTA-VI-Spotify-Radio</a> (MIT); the panel is drawn with
+<a href="https://github.com/dazacode/shadcn-vi">shadcn-vi</a> (MIT); kanji readings from Unicode's Unihan database.</p>
+<p>Unofficial fan project. Not affiliated with, endorsed by or sponsored by Spotify, Rockstar Games or Take-Two
+Interactive. Story mode only. No game files included.</p>
+<p><a href="https://github.com/dazacode/gta6-spotify-radio">Source on GitHub</a> &middot; <a href="https://github.com/dazacode/gta6-spotify-radio/releases/latest">Download</a> &middot;
+<a href="https://github.com/dazacode/gta6-spotify-radio/issues">Issues</a> &middot; <a href="https://github.com/dazacode">dazacode on GitHub</a></p>
+</div>
+</footer>
+</body>
+</html>
